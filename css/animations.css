@@ -1,0 +1,135 @@
+/* ============================================================
+   HIFI.FOODS MANAGEMENT GUIDE — animations.css
+   All keyframes and animation utility classes
+============================================================ */
+
+/* ── Keyframes ─────────────────────────────────────────────── */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.05); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes confettiFall {
+  0%   { transform: translateY(-10px) rotate(0deg);   opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes ripple {
+  0%   { transform: scale(0); opacity: 0.6; }
+  100% { transform: scale(4); opacity: 0; }
+}
+
+/* ── Utility Animation Classes ────────────────────────────── */
+
+.animate-fade-in    { animation: fadeIn    0.35s ease both; }
+.animate-fade-up    { animation: fadeInUp  0.45s ease both; }
+.animate-fade-down  { animation: fadeInDown 0.35s ease both; }
+.animate-scale-in   { animation: scaleIn   0.35s ease both; }
+.animate-slide-right{ animation: slideInRight 0.35s ease both; }
+
+/* Staggered delay helpers */
+.delay-1 { animation-delay: 0.08s; }
+.delay-2 { animation-delay: 0.16s; }
+.delay-3 { animation-delay: 0.24s; }
+.delay-4 { animation-delay: 0.32s; }
+.delay-5 { animation-delay: 0.40s; }
+
+/* ── View Transition ──────────────────────────────────────── */
+/* Applied by JS when switching between views */
+.view-enter {
+  animation: fadeInUp 0.4s ease both;
+}
+
+/* ── Button Ripple ─────────────────────────────────────────── */
+/* Ripple effect added via JS on .btn clicks */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+.btn .ripple-effect {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  width: 80px;
+  height: 80px;
+  margin-top: -40px;
+  margin-left: -40px;
+  animation: ripple 0.55s linear;
+  pointer-events: none;
+}
+
+/* ── Step Items: stagger on entry ──────────────────────────── */
+.step-item {
+  animation: fadeInUp 0.4s ease both;
+}
+.step-item:nth-child(1) { animation-delay: 0.05s; }
+.step-item:nth-child(2) { animation-delay: 0.12s; }
+.step-item:nth-child(3) { animation-delay: 0.19s; }
+.step-item:nth-child(4) { animation-delay: 0.26s; }
+
+/* ── Lesson Card hover glow pulse ──────────────────────────── */
+.lesson-card:hover:not(.locked) .card-icon {
+  animation: pulse 0.6s ease;
+}
+
+/* ── Screenshot reveal ─────────────────────────────────────── */
+.screenshot-wrapper {
+  animation: scaleIn 0.4s ease both;
+}
+
+/* ── Toast dismiss ─────────────────────────────────────────── */
+.toast.dismissing {
+  animation: slideInRight 0.25s ease reverse both;
+}
+
+/* ── Progress fill smooth ──────────────────────────────────── */
+.lesson-progress-fill,
+.sidebar-progress-fill {
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Gradient shimmer text ─────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent), #facc15, var(--accent-light));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Ensure gradient-text fallback for Firefox */
+@supports not (-webkit-background-clip: text) {
+  .gradient-text { color: var(--accent); }
+}
